@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Goa Climate Connect</title>
+  <link rel="shortcut icon" href="./assets/feviconn.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+    <div class="nav" role="navigation" aria-label="Main navigation">
+
+        <a class="brand" href="#" aria-label="Goa Climate Connect">
+
+            <svg width="36" height="36" viewBox="0 0 24 24" style="border-radius:8px" aria-hidden>
+                <defs>
+                    <linearGradient id="g" x1="0" x2="1">
+                        <stop offset="0" stop-color="#3c8a2e" />
+                        <stop offset="1" stop-color="#7bc043" />
+                    </linearGradient>
+                </defs>
+                <rect width="24" height="24" rx="6" fill="url(#g)"></rect>
+                <path d="M6 15c1-2 3-3 6-3s5 1 6 3" stroke="#fff" stroke-width="1.2" stroke-linecap="round"
+                    stroke-linejoin="round" fill="none"></path>
+            </svg>
+            <div>
+                <small style="display:block;color:#ffffff;opacity:.95;font-size: 1.05rem;">GOA</small>
+                <span style="font-size:.95rem;color:#fff">Climate Connect</span>
+            </div>
+        </a>
+        <div class="hamburger" onclick="toggleMenu()">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+
+        <nav class="menu" aria-label="Top menu" id="menu">
+            <a href="#" aria-current="page">Home</a>
+
+            <a href="education.html">Educational Hub</a>
+            <a href="tracker.html">Solutions</a>
+
+        </nav>
+    </div>
+
+  
+    <section class="hero" role="banner">
+        <div class="hero-left" aria-hidden="false">
+            <div class="eyebrow">WE ARE</div>
+            <h1>SOLVING GOA'S CLIMATE CHALLENGES</h1>
+            <p class="lead">From rising sea levels in coastal villages to erratic monsoon patterns, Goa’s communities
+                need timely information and collective action. We bring live data, local insights, and practical steps
+                to make Goa climate-resilient.</p>
+
+            <div class="cta-row" role="group" aria-label="Primary actions">
+                <button class="btn-primary" onclick="location.href='education.html'">View Updates</button>
+                <button class="btn-ghost" onclick="location.href='tracker.html'">Learn More</button>
+            </div>
+
+            <div class="muted-block small-note">
+                <span id="summary-note">Loading local insights...</span>
+            </div>
+        </div>
+
+        <!-- white curved bottom shape -->
+        <div class="curve" aria-hidden="true"></div>
+    </section>
+
+    <!-- LIVE STATS GLASS CARDS -->
+    <section class="stats" aria-label="Live climate stats for Goa">
+        <div class="card" aria-live="polite">
+            <h4 id="temp">--°C</h4>
+            <small>Temperature (Panjim)</small>
+        </div>
+        <div class="card">
+            <h4 id="humidity">--%</h4>
+            <small>Humidity</small>
+        </div>
+        <div class="card">
+            <h4 id="wind">-- km/h</h4>
+            <small>Wind Speed</small>
+        </div>
+        <div class="card">
+            <h4 id="aqi">--</h4>
+            <small>Air Quality Index</small>
+        </div>
+    </section>
+    <section class="climate-trends" style="padding:4rem 6%; background: #ffffff;">
+        <h2 style="text-align:center; color:#3c8a2e; margin-bottom:2rem;">Climate Trends in Goa</h2>
+
+        <div style="display:flex; flex-wrap:wrap; gap:2rem; justify-content:center;">
+            <div
+                style="flex:1 1 400px; background:white; padding:1rem; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.06);width: 20%;height: 20%;">
+                <h3 style="text-align:center; color:#3c8a2e;">Sea Level Rise (mm)</h3>
+                <canvas id="seaLevelChart"></canvas>
+            </div>
+
+            <div
+                style="flex:1 1 400px; background:white; padding:1rem; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.06);">
+                <h3 style="text-align:center; color:#3c8a2e;">Temperature Rise (°C)</h3>
+                <canvas id="tempRiseChart"></canvas>
+            </div>
+        </div>
+    </section>
+    <footer>
+        &copy; <strong>Goa Climate Connect</strong> — Built for SDG 13 • Live data via OpenWeatherMap,IQAir
+    </footer>
+    <script>
+        function toggleMenu() {
+            document.getElementById("menu").classList.toggle("show");
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const seaCtx = document.getElementById('seaLevelChart').getContext('2d');
+        new Chart(seaCtx, {
+            type: 'line',
+            data: {
+                labels: ['2000', '2005', '2010', '2015', '2020', '2025'],
+                datasets: [{
+                    label: 'Sea Level (mm)',
+                    data: [0, 6.3, 12.6, 18.9, 25.2, 31.5],
+                    borderColor: '#3c8a2e',
+                    backgroundColor: 'rgba(60, 138, 46, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: '#3c8a2e'
+                }]
+            },
+            options: {
+                responsive: true,
+                
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { mode: 'index', intersect: false }
+                },
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+
+        const tempCtx = document.getElementById('tempRiseChart').getContext('2d');
+        new Chart(tempCtx, {
+            type: 'line',
+            data: {
+                labels: ['2000', '2005', '2010', '2015', '2020', '2025'],
+                datasets: [{
+                    label: 'Temperature (°C)',
+                    data: [26.7, 27.3, 27.6, 27.8, 27.7, 28.4],
+                    borderColor: '#ff5733',
+                    backgroundColor: 'rgba(255, 87, 51, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: '#ff5733'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { mode: 'index', intersect: false }
+                },
+                scales: {
+                    y: { beginAtZero: false }
+                }
+            }
+        });
+    </script>
+    <script>
+
+        const API_KEY = "351ea745d5e7b7a7bab9ad4cc36e8341";
+
+        const IQAIR_API_KEY = "b223dc9c-ee48-42da-9449-d2a98fbccfe1";
+        const lat = 15.4833;
+        const lon = 73.8333;
+
+        async function fetchWeather() {
+            try {
+
+                const wURL = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=${API_KEY}`;
+                const res = await fetch(wURL);
+                if (!res.ok) throw new Error("Weather fetch failed");
+                const data = await res.json();
+                // populate UI
+                document.getElementById('temp').textContent = `${data.main.temp.toFixed(1)}°C`;
+                document.getElementById('humidity').textContent = `${data.main.humidity}%`;
+                document.getElementById('wind').textContent = `${(data.wind.speed * 3.6).toFixed(1)} km/h`; // m/s -> km/h
+                // short summary
+                document.getElementById('summary-note').textContent = `Latest: ${data.weather[0].description} • Feels like ${data.main.feels_like.toFixed(1)}°C`;
+            } catch (err) {
+                console.error(err);
+                document.getElementById('summary-note').textContent = "Couldn't load live weather — check API key or network.";
+            }
+        }
+
+        async function fetchAQI_IQAir() {
+            try {
+                const aqiURL = `https://api.airvisual.com/v2/nearest_city?lat=${lat}&lon=${lon}&key=${IQAIR_API_KEY}`;
+                const res = await fetch(aqiURL);
+                if (!res.ok) throw new Error("IQAir AQI fetch failed");
+                const data = await res.json();
+                const aqi = data.data.current.pollution.aqius;
+                const pm25 = data.data.current.pollution.pm25;
+                document.getElementById('aqi').textContent = `${aqi}`;
+            } catch (err) {
+                console.error(err);
+                document.getElementById('aqi').textContent = "N/A";
+            }
+        }
+
+      
+
+        if (API_KEY&& IQAIR_API_KEY) {
+            fetchWeather();
+             fetchAQI_IQAir();
+            setInterval(fetchWeather, 10 * 60 * 1000);
+            setInterval(fetchAQI_IQAir, 10 * 60 * 1000);
+        } else {
+            document.getElementById('summary-note').textContent = "Insert your OpenWeatherMap API key in the code to load live data.";
+            // show example dummy values for UI preview:
+            document.getElementById('temp').textContent = "29.4°C";
+            document.getElementById('humidity').textContent = "78%";
+            document.getElementById('wind').textContent = "9.8 km/h";
+            document.getElementById('aqi').textContent = "2 (Fair)";
+        }
+    </script>
+
+</body>
+
+</html>
